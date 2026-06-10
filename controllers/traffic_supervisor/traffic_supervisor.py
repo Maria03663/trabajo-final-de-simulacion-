@@ -544,12 +544,13 @@ class TrafficSimulation:
             self.ped_btn_timer -= dt
             if self.ped_btn_timer <= 0:
                 waiting = [p for p in self.pedestrians if p.state == 'IDLE']
-                if waiting and random.random() < 0.5:
+                if waiting:
                     p = random.choice(waiting)
                     p.press_button()
                     self.pedestrian_waiting = True
                     self.last_ped_btn = t
-                self.ped_btn_timer = random.uniform(12, 30)
+                    print(f"  [PEATON] P{p.pid} presiono el boton en t={t:.1f}s")
+                self.ped_btn_timer = random.uniform(8, 15)
         if self.btn_mat:
             glow = [1.0, 1.0, 0.0] if self.pedestrian_waiting else [0.3, 0.0, 0.0]
             try:
