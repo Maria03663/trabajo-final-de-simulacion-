@@ -1,0 +1,24 @@
+# Webots
+*.wbproj
+*.wbcache
+*.wbstate
+*.log
+*.ots
+*.jpg
+*.png
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

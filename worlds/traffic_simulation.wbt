@@ -1,0 +1,1290 @@
+#VRML_SIM R2025a utf8
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/bmw/BmwX5Simple.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/Pedestrian.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/buildings/protos/SimpleBuilding.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/generic/MotorbikeSimple.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/generic/TruckSimple.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/generic/BusSimple.proto"
+
+WorldInfo {
+  info [
+    "Simulacion del Flujo de Transito y Cuellos de Botella"
+    "Escenario 1: Normal | Escenario 2: Hora Pico | Escenario 3: Optimizado"
+    "Teoria de Colas — Supervisor Python"
+  ]
+  title "Traffic Flow Simulation"
+  gravity 0
+  coordinateSystem "NUE"
+}
+Viewpoint {
+  orientation -0.4402594092555203 -0.5523887427902155 -0.7078406101663182 2.025426716338551
+  position 9.232024130294686 16.559504222474608 -36.57775658331554
+  near 0.5
+  far 3000
+}
+Background {
+  skyColor [
+    0.02 0.05 0.1
+  ]
+  luminosity 0.1
+}
+DEF STARS Group { children [
+  Pose { translation -32.7 -155.6 -39.3 children [ Shape { geometry Sphere { radius 0.091 } appearance PBRAppearance { emissiveColor 0.816 0.816 0.816 metalness 0 roughness 1 } } ] }
+  Pose { translation -42.6 121.1 -85.8 children [ Shape { geometry Sphere { radius 0.119 } appearance PBRAppearance { emissiveColor 0.321 0.321 0.321 metalness 0 roughness 1 } } ] }
+  Pose { translation 29.6 1.6 148.4 children [ Shape { geometry Sphere { radius 0.088 } appearance PBRAppearance { emissiveColor 0.755 0.755 0.755 metalness 0 roughness 1 } } ] }
+  Pose { translation -142.9 -100.3 -41.5 children [ Shape { geometry Sphere { radius 0.173 } appearance PBRAppearance { emissiveColor 0.305 0.305 0.305 metalness 0 roughness 1 } } ] }
+  Pose { translation 52.7 66.2 -144.0 children [ Shape { geometry Sphere { radius 0.082 } appearance PBRAppearance { emissiveColor 0.970 0.970 0.970 metalness 0 roughness 1 } } ] }
+  Pose { translation -46.5 -126.1 76.9 children [ Shape { geometry Sphere { radius 0.179 } appearance PBRAppearance { emissiveColor 0.723 0.723 0.723 metalness 0 roughness 1 } } ] }
+  Pose { translation 55.2 81.2 -147.0 children [ Shape { geometry Sphere { radius 0.196 } appearance PBRAppearance { emissiveColor 0.565 0.565 0.565 metalness 0 roughness 1 } } ] }
+  Pose { translation -128.9 119.2 -43.7 children [ Shape { geometry Sphere { radius 0.181 } appearance PBRAppearance { emissiveColor 0.704 0.704 0.704 metalness 0 roughness 1 } } ] }
+  Pose { translation -19.0 -146.6 -64.8 children [ Shape { geometry Sphere { radius 0.101 } appearance PBRAppearance { emissiveColor 0.356 0.356 0.356 metalness 0 roughness 1 } } ] }
+  Pose { translation 10.7 -130.8 98.2 children [ Shape { geometry Sphere { radius 0.149 } appearance PBRAppearance { emissiveColor 0.555 0.555 0.555 metalness 0 roughness 1 } } ] }
+  Pose { translation -91.1 -94.9 96.8 children [ Shape { geometry Sphere { radius 0.191 } appearance PBRAppearance { emissiveColor 0.754 0.754 0.754 metalness 0 roughness 1 } } ] }
+  Pose { translation -108.7 -122.6 -88.9 children [ Shape { geometry Sphere { radius 0.083 } appearance PBRAppearance { emissiveColor 0.566 0.566 0.566 metalness 0 roughness 1 } } ] }
+  Pose { translation 170.4 49.8 -11.2 children [ Shape { geometry Sphere { radius 0.156 } appearance PBRAppearance { emissiveColor 0.890 0.890 0.890 metalness 0 roughness 1 } } ] }
+  Pose { translation 20.7 -82.2 -125.7 children [ Shape { geometry Sphere { radius 0.104 } appearance PBRAppearance { emissiveColor 0.487 0.487 0.487 metalness 0 roughness 1 } } ] }
+  Pose { translation 21.8 171.7 87.2 children [ Shape { geometry Sphere { radius 0.104 } appearance PBRAppearance { emissiveColor 0.759 0.759 0.759 metalness 0 roughness 1 } } ] }
+  Pose { translation -76.6 143.4 59.0 children [ Shape { geometry Sphere { radius 0.097 } appearance PBRAppearance { emissiveColor 0.473 0.473 0.473 metalness 0 roughness 1 } } ] }
+  Pose { translation -146.2 -85.0 -59.3 children [ Shape { geometry Sphere { radius 0.186 } appearance PBRAppearance { emissiveColor 0.580 0.580 0.580 metalness 0 roughness 1 } } ] }
+  Pose { translation 3.3 174.6 17.1 children [ Shape { geometry Sphere { radius 0.073 } appearance PBRAppearance { emissiveColor 0.333 0.333 0.333 metalness 0 roughness 1 } } ] }
+  Pose { translation 141.5 48.3 116.6 children [ Shape { geometry Sphere { radius 0.119 } appearance PBRAppearance { emissiveColor 0.344 0.344 0.344 metalness 0 roughness 1 } } ] }
+  Pose { translation -16.1 175.1 14.9 children [ Shape { geometry Sphere { radius 0.196 } appearance PBRAppearance { emissiveColor 0.903 0.903 0.903 metalness 0 roughness 1 } } ] }
+  Pose { translation 164.7 81.3 11.9 children [ Shape { geometry Sphere { radius 0.135 } appearance PBRAppearance { emissiveColor 0.487 0.487 0.487 metalness 0 roughness 1 } } ] }
+  Pose { translation -68.4 -133.4 -83.7 children [ Shape { geometry Sphere { radius 0.124 } appearance PBRAppearance { emissiveColor 0.968 0.968 0.968 metalness 0 roughness 1 } } ] }
+  Pose { translation 109.6 -82.8 -108.4 children [ Shape { geometry Sphere { radius 0.085 } appearance PBRAppearance { emissiveColor 0.939 0.939 0.939 metalness 0 roughness 1 } } ] }
+  Pose { translation 114.4 -73.3 -121.0 children [ Shape { geometry Sphere { radius 0.145 } appearance PBRAppearance { emissiveColor 0.407 0.407 0.407 metalness 0 roughness 1 } } ] }
+  Pose { translation 14.8 14.9 -187.8 children [ Shape { geometry Sphere { radius 0.134 } appearance PBRAppearance { emissiveColor 0.300 0.300 0.300 metalness 0 roughness 1 } } ] }
+  Pose { translation -24.4 -188.8 48.5 children [ Shape { geometry Sphere { radius 0.183 } appearance PBRAppearance { emissiveColor 0.882 0.882 0.882 metalness 0 roughness 1 } } ] }
+  Pose { translation -32.0 -171.4 84.7 children [ Shape { geometry Sphere { radius 0.193 } appearance PBRAppearance { emissiveColor 0.360 0.360 0.360 metalness 0 roughness 1 } } ] }
+  Pose { translation -95.1 -162.0 8.4 children [ Shape { geometry Sphere { radius 0.167 } appearance PBRAppearance { emissiveColor 0.390 0.390 0.390 metalness 0 roughness 1 } } ] }
+  Pose { translation -160.5 16.3 25.1 children [ Shape { geometry Sphere { radius 0.182 } appearance PBRAppearance { emissiveColor 0.596 0.596 0.596 metalness 0 roughness 1 } } ] }
+  Pose { translation 44.2 14.7 180.6 children [ Shape { geometry Sphere { radius 0.088 } appearance PBRAppearance { emissiveColor 0.518 0.518 0.518 metalness 0 roughness 1 } } ] }
+  Pose { translation 163.9 51.5 -5.0 children [ Shape { geometry Sphere { radius 0.132 } appearance PBRAppearance { emissiveColor 0.385 0.385 0.385 metalness 0 roughness 1 } } ] }
+  Pose { translation 26.9 -58.1 167.6 children [ Shape { geometry Sphere { radius 0.092 } appearance PBRAppearance { emissiveColor 0.454 0.454 0.454 metalness 0 roughness 1 } } ] }
+  Pose { translation 140.6 42.3 67.2 children [ Shape { geometry Sphere { radius 0.187 } appearance PBRAppearance { emissiveColor 0.902 0.902 0.902 metalness 0 roughness 1 } } ] }
+  Pose { translation 141.0 -96.1 67.3 children [ Shape { geometry Sphere { radius 0.090 } appearance PBRAppearance { emissiveColor 0.393 0.393 0.393 metalness 0 roughness 1 } } ] }
+  Pose { translation 158.0 24.7 -67.7 children [ Shape { geometry Sphere { radius 0.170 } appearance PBRAppearance { emissiveColor 0.865 0.865 0.865 metalness 0 roughness 1 } } ] }
+  Pose { translation 37.1 -138.3 94.5 children [ Shape { geometry Sphere { radius 0.119 } appearance PBRAppearance { emissiveColor 0.627 0.627 0.627 metalness 0 roughness 1 } } ] }
+  Pose { translation -24.5 69.1 -185.2 children [ Shape { geometry Sphere { radius 0.074 } appearance PBRAppearance { emissiveColor 0.582 0.582 0.582 metalness 0 roughness 1 } } ] }
+  Pose { translation -59.7 117.5 95.0 children [ Shape { geometry Sphere { radius 0.087 } appearance PBRAppearance { emissiveColor 0.614 0.614 0.614 metalness 0 roughness 1 } } ] }
+  Pose { translation -128.5 -72.0 68.7 children [ Shape { geometry Sphere { radius 0.189 } appearance PBRAppearance { emissiveColor 0.610 0.610 0.610 metalness 0 roughness 1 } } ] }
+  Pose { translation 97.7 15.4 -116.1 children [ Shape { geometry Sphere { radius 0.200 } appearance PBRAppearance { emissiveColor 0.885 0.885 0.885 metalness 0 roughness 1 } } ] }
+  Pose { translation 98.6 164.1 -19.5 children [ Shape { geometry Sphere { radius 0.083 } appearance PBRAppearance { emissiveColor 0.640 0.640 0.640 metalness 0 roughness 1 } } ] }
+  Pose { translation 33.9 -30.3 146.0 children [ Shape { geometry Sphere { radius 0.113 } appearance PBRAppearance { emissiveColor 0.990 0.990 0.990 metalness 0 roughness 1 } } ] }
+  Pose { translation -13.6 98.1 141.5 children [ Shape { geometry Sphere { radius 0.119 } appearance PBRAppearance { emissiveColor 0.970 0.970 0.970 metalness 0 roughness 1 } } ] }
+  Pose { translation 184.7 20.7 -5.3 children [ Shape { geometry Sphere { radius 0.082 } appearance PBRAppearance { emissiveColor 0.508 0.508 0.508 metalness 0 roughness 1 } } ] }
+  Pose { translation 171.5 28.0 -34.2 children [ Shape { geometry Sphere { radius 0.165 } appearance PBRAppearance { emissiveColor 0.340 0.340 0.340 metalness 0 roughness 1 } } ] }
+  Pose { translation -166.3 1.1 -97.2 children [ Shape { geometry Sphere { radius 0.082 } appearance PBRAppearance { emissiveColor 0.973 0.973 0.973 metalness 0 roughness 1 } } ] }
+  Pose { translation 122.5 -112.9 67.5 children [ Shape { geometry Sphere { radius 0.155 } appearance PBRAppearance { emissiveColor 0.465 0.465 0.465 metalness 0 roughness 1 } } ] }
+  Pose { translation 74.0 126.7 69.4 children [ Shape { geometry Sphere { radius 0.143 } appearance PBRAppearance { emissiveColor 0.734 0.734 0.734 metalness 0 roughness 1 } } ] }
+  Pose { translation -151.8 29.5 84.4 children [ Shape { geometry Sphere { radius 0.191 } appearance PBRAppearance { emissiveColor 0.443 0.443 0.443 metalness 0 roughness 1 } } ] }
+  Pose { translation -30.5 -88.7 -141.5 children [ Shape { geometry Sphere { radius 0.154 } appearance PBRAppearance { emissiveColor 0.510 0.510 0.510 metalness 0 roughness 1 } } ] }
+  Pose { translation -53.6 77.4 121.4 children [ Shape { geometry Sphere { radius 0.124 } appearance PBRAppearance { emissiveColor 0.999 0.999 0.999 metalness 0 roughness 1 } } ] }
+  Pose { translation 83.7 -137.1 -2.1 children [ Shape { geometry Sphere { radius 0.097 } appearance PBRAppearance { emissiveColor 0.953 0.953 0.953 metalness 0 roughness 1 } } ] }
+  Pose { translation 80.4 127.8 -74.7 children [ Shape { geometry Sphere { radius 0.082 } appearance PBRAppearance { emissiveColor 0.884 0.884 0.884 metalness 0 roughness 1 } } ] }
+  Pose { translation -55.9 44.5 -186.1 children [ Shape { geometry Sphere { radius 0.152 } appearance PBRAppearance { emissiveColor 0.305 0.305 0.305 metalness 0 roughness 1 } } ] }
+  Pose { translation 68.7 -73.5 -153.1 children [ Shape { geometry Sphere { radius 0.191 } appearance PBRAppearance { emissiveColor 0.394 0.394 0.394 metalness 0 roughness 1 } } ] }
+  Pose { translation 82.2 -139.6 72.9 children [ Shape { geometry Sphere { radius 0.098 } appearance PBRAppearance { emissiveColor 0.723 0.723 0.723 metalness 0 roughness 1 } } ] }
+  Pose { translation -29.6 -107.7 -143.3 children [ Shape { geometry Sphere { radius 0.097 } appearance PBRAppearance { emissiveColor 0.642 0.642 0.642 metalness 0 roughness 1 } } ] }
+  Pose { translation 92.4 107.0 -62.5 children [ Shape { geometry Sphere { radius 0.119 } appearance PBRAppearance { emissiveColor 0.494 0.494 0.494 metalness 0 roughness 1 } } ] }
+  Pose { translation 152.8 98.6 3.4 children [ Shape { geometry Sphere { radius 0.097 } appearance PBRAppearance { emissiveColor 0.819 0.819 0.819 metalness 0 roughness 1 } } ] }
+  Pose { translation -141.1 -21.8 -47.5 children [ Shape { geometry Sphere { radius 0.071 } appearance PBRAppearance { emissiveColor 0.918 0.918 0.918 metalness 0 roughness 1 } } ] }
+  Pose { translation 157.2 17.5 -108.4 children [ Shape { geometry Sphere { radius 0.142 } appearance PBRAppearance { emissiveColor 0.404 0.404 0.404 metalness 0 roughness 1 } } ] }
+  Pose { translation 125.3 -74.8 129.3 children [ Shape { geometry Sphere { radius 0.171 } appearance PBRAppearance { emissiveColor 0.902 0.902 0.902 metalness 0 roughness 1 } } ] }
+  Pose { translation 106.6 -94.2 -78.5 children [ Shape { geometry Sphere { radius 0.074 } appearance PBRAppearance { emissiveColor 0.846 0.846 0.846 metalness 0 roughness 1 } } ] }
+  Pose { translation 132.8 -33.9 -118.3 children [ Shape { geometry Sphere { radius 0.082 } appearance PBRAppearance { emissiveColor 0.951 0.951 0.951 metalness 0 roughness 1 } } ] }
+  Pose { translation 38.3 181.5 -43.7 children [ Shape { geometry Sphere { radius 0.183 } appearance PBRAppearance { emissiveColor 0.317 0.317 0.317 metalness 0 roughness 1 } } ] }
+  Pose { translation -15.6 -66.0 -184.5 children [ Shape { geometry Sphere { radius 0.172 } appearance PBRAppearance { emissiveColor 0.905 0.905 0.905 metalness 0 roughness 1 } } ] }
+  Pose { translation 62.4 -88.3 -155.5 children [ Shape { geometry Sphere { radius 0.075 } appearance PBRAppearance { emissiveColor 0.911 0.911 0.911 metalness 0 roughness 1 } } ] }
+  Pose { translation 100.1 -105.9 -123.2 children [ Shape { geometry Sphere { radius 0.124 } appearance PBRAppearance { emissiveColor 0.514 0.514 0.514 metalness 0 roughness 1 } } ] }
+  Pose { translation 35.6 -82.4 -121.7 children [ Shape { geometry Sphere { radius 0.087 } appearance PBRAppearance { emissiveColor 0.530 0.530 0.530 metalness 0 roughness 1 } } ] }
+  Pose { translation 38.6 153.1 -44.2 children [ Shape { geometry Sphere { radius 0.150 } appearance PBRAppearance { emissiveColor 0.580 0.580 0.580 metalness 0 roughness 1 } } ] }
+  Pose { translation 195.1 14.3 -23.2 children [ Shape { geometry Sphere { radius 0.076 } appearance PBRAppearance { emissiveColor 0.979 0.979 0.979 metalness 0 roughness 1 } } ] }
+  Pose { translation 26.9 151.0 55.9 children [ Shape { geometry Sphere { radius 0.075 } appearance PBRAppearance { emissiveColor 0.604 0.604 0.604 metalness 0 roughness 1 } } ] }
+  Pose { translation -22.5 -67.2 -165.8 children [ Shape { geometry Sphere { radius 0.132 } appearance PBRAppearance { emissiveColor 0.570 0.570 0.570 metalness 0 roughness 1 } } ] }
+  Pose { translation -143.2 -91.0 -74.8 children [ Shape { geometry Sphere { radius 0.060 } appearance PBRAppearance { emissiveColor 0.948 0.948 0.948 metalness 0 roughness 1 } } ] }
+  Pose { translation -163.2 82.1 -40.2 children [ Shape { geometry Sphere { radius 0.154 } appearance PBRAppearance { emissiveColor 0.555 0.555 0.555 metalness 0 roughness 1 } } ] }
+  Pose { translation 142.3 54.7 66.9 children [ Shape { geometry Sphere { radius 0.104 } appearance PBRAppearance { emissiveColor 0.894 0.894 0.894 metalness 0 roughness 1 } } ] }
+  Pose { translation -28.7 -66.1 -149.0 children [ Shape { geometry Sphere { radius 0.117 } appearance PBRAppearance { emissiveColor 0.582 0.582 0.582 metalness 0 roughness 1 } } ] }
+  Pose { translation -32.3 -127.5 109.3 children [ Shape { geometry Sphere { radius 0.192 } appearance PBRAppearance { emissiveColor 0.774 0.774 0.774 metalness 0 roughness 1 } } ] }
+  Pose { translation 131.6 38.1 -92.1 children [ Shape { geometry Sphere { radius 0.137 } appearance PBRAppearance { emissiveColor 0.300 0.300 0.300 metalness 0 roughness 1 } } ] }
+  Pose { translation -40.7 -25.1 172.5 children [ Shape { geometry Sphere { radius 0.152 } appearance PBRAppearance { emissiveColor 0.625 0.625 0.625 metalness 0 roughness 1 } } ] }
+  Pose { translation -133.1 -99.4 50.6 children [ Shape { geometry Sphere { radius 0.186 } appearance PBRAppearance { emissiveColor 0.857 0.857 0.857 metalness 0 roughness 1 } } ] }
+  Pose { translation 47.3 -146.0 85.7 children [ Shape { geometry Sphere { radius 0.149 } appearance PBRAppearance { emissiveColor 0.535 0.535 0.535 metalness 0 roughness 1 } } ] }
+  Pose { translation 66.2 92.2 -144.3 children [ Shape { geometry Sphere { radius 0.091 } appearance PBRAppearance { emissiveColor 0.439 0.439 0.439 metalness 0 roughness 1 } } ] }
+  Pose { translation 147.7 -88.7 22.8 children [ Shape { geometry Sphere { radius 0.179 } appearance PBRAppearance { emissiveColor 0.351 0.351 0.351 metalness 0 roughness 1 } } ] }
+  Pose { translation -132.5 41.5 79.0 children [ Shape { geometry Sphere { radius 0.157 } appearance PBRAppearance { emissiveColor 0.646 0.646 0.646 metalness 0 roughness 1 } } ] }
+  Pose { translation 5.4 46.9 142.7 children [ Shape { geometry Sphere { radius 0.165 } appearance PBRAppearance { emissiveColor 0.839 0.839 0.839 metalness 0 roughness 1 } } ] }
+  Pose { translation 123.1 -23.8 97.5 children [ Shape { geometry Sphere { radius 0.194 } appearance PBRAppearance { emissiveColor 0.663 0.663 0.663 metalness 0 roughness 1 } } ] }
+  Pose { translation 158.2 -96.5 51.7 children [ Shape { geometry Sphere { radius 0.124 } appearance PBRAppearance { emissiveColor 0.861 0.861 0.861 metalness 0 roughness 1 } } ] }
+  Pose { translation -19.5 175.4 -34.2 children [ Shape { geometry Sphere { radius 0.193 } appearance PBRAppearance { emissiveColor 0.924 0.924 0.924 metalness 0 roughness 1 } } ] }
+  Pose { translation -119.7 76.9 -102.4 children [ Shape { geometry Sphere { radius 0.176 } appearance PBRAppearance { emissiveColor 0.684 0.684 0.684 metalness 0 roughness 1 } } ] }
+  Pose { translation 121.2 84.7 -91.3 children [ Shape { geometry Sphere { radius 0.096 } appearance PBRAppearance { emissiveColor 0.473 0.473 0.473 metalness 0 roughness 1 } } ] }
+  Pose { translation -96.7 93.6 -113.5 children [ Shape { geometry Sphere { radius 0.148 } appearance PBRAppearance { emissiveColor 0.492 0.492 0.492 metalness 0 roughness 1 } } ] }
+  Pose { translation 130.6 -70.1 69.1 children [ Shape { geometry Sphere { radius 0.105 } appearance PBRAppearance { emissiveColor 0.678 0.678 0.678 metalness 0 roughness 1 } } ] }
+  Pose { translation 100.5 -99.3 119.0 children [ Shape { geometry Sphere { radius 0.159 } appearance PBRAppearance { emissiveColor 0.345 0.345 0.345 metalness 0 roughness 1 } } ] }
+  Pose { translation -142.3 14.6 93.3 children [ Shape { geometry Sphere { radius 0.089 } appearance PBRAppearance { emissiveColor 0.594 0.594 0.594 metalness 0 roughness 1 } } ] }
+  Pose { translation 150.5 31.1 -102.5 children [ Shape { geometry Sphere { radius 0.180 } appearance PBRAppearance { emissiveColor 0.836 0.836 0.836 metalness 0 roughness 1 } } ] }
+  Pose { translation -18.7 -165.6 17.5 children [ Shape { geometry Sphere { radius 0.165 } appearance PBRAppearance { emissiveColor 0.897 0.897 0.897 metalness 0 roughness 1 } } ] }
+  Pose { translation 177.0 -30.3 -53.3 children [ Shape { geometry Sphere { radius 0.136 } appearance PBRAppearance { emissiveColor 0.722 0.722 0.722 metalness 0 roughness 1 } } ] }
+  Pose { translation 26.2 -96.4 139.8 children [ Shape { geometry Sphere { radius 0.064 } appearance PBRAppearance { emissiveColor 0.535 0.535 0.535 metalness 0 roughness 1 } } ] }
+  Pose { translation -66.9 -30.3 -140.2 children [ Shape { geometry Sphere { radius 0.125 } appearance PBRAppearance { emissiveColor 0.389 0.389 0.389 metalness 0 roughness 1 } } ] }
+] }
+DEF MOON Pose { translation 110.2 127.3 63.6 children [ Shape { geometry Sphere { radius 2.0 } appearance PBRAppearance { emissiveColor 0.95 0.9 0.7 metalness 0 roughness 0.3 } } ] }
+DirectionalLight {
+  direction -0.4 -1 -0.3
+  intensity 0.25
+  color 0.8 0.8 1.0
+  castShadows TRUE
+}
+DEF GROUND Solid {
+  translation 0 -0.06 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.22 0.36 0.36
+          specularColor 0.3 0.3 0.3
+          shininess 0.5
+        }
+      }
+      geometry Box {
+        size 300 0.1 300
+      }
+    }
+  ]
+  name "ground"
+}
+DEF MAIN_ROAD Solid {
+  translation 0 0.01 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.28 0.28 0.28
+        }
+      }
+      geometry Box {
+        size 8 0.02 200
+      }
+    }
+  ]
+  name "main_road"
+}
+DEF CROSS_ROAD Solid {
+  translation 0 0.01 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.28 0.28 0.28
+        }
+      }
+      geometry Box {
+        size 200 0.02 8
+      }
+    }
+  ]
+  name "cross_road"
+}
+DEF CENTER_Z Solid {
+  translation 0 0.03 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 0.9 0.1
+        }
+      }
+      geometry Box {
+        size 0.14 0.01 200
+      }
+    }
+  ]
+  name "center_z"
+}
+DEF CENTER_X Solid {
+  translation 0 0.03 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 0.9 0.1
+        }
+      }
+      geometry Box {
+        size 200 0.01 0.14
+      }
+    }
+  ]
+  name "center_x"
+}
+DEF STOP_N Solid {
+  translation 0 0.04 4.8
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 1 1
+        }
+      }
+      geometry Box {
+        size 8 0.01 0.28
+      }
+    }
+  ]
+  name "stop_n"
+}
+DEF STOP_S Solid {
+  translation 0 0.04 -4.8
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 1 1
+        }
+      }
+      geometry Box {
+        size 8 0.01 0.28
+      }
+    }
+  ]
+  name "stop_s"
+}
+DEF STOP_E Solid {
+  translation 4.8 0.04 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 1 1
+        }
+      }
+      geometry Box {
+        size 0.28 0.01 8
+      }
+    }
+  ]
+  name "stop_e"
+}
+DEF STOP_W Solid {
+  translation -4.8 0.04 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 1 1
+        }
+      }
+      geometry Box {
+        size 0.28 0.01 8
+      }
+    }
+  ]
+  name "stop_w"
+}
+DEF SIDEWALK_NE Solid {
+  translation 55 0.04 55
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.72 0.68 0.6
+        }
+      }
+      geometry Box {
+        size 100 0.06 100
+      }
+    }
+  ]
+  name "sidewalk_ne"
+}
+DEF SIDEWALK_NW Solid {
+  translation -55 0.04 55
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.72 0.68 0.6
+        }
+      }
+      geometry Box {
+        size 100 0.06 100
+      }
+    }
+  ]
+  name "sidewalk_nw"
+}
+DEF SIDEWALK_SE Solid {
+  translation 55 0.04 -55
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.72 0.68 0.6
+        }
+      }
+      geometry Box {
+        size 100 0.06 100
+      }
+    }
+  ]
+  name "sidewalk_se"
+}
+DEF SIDEWALK_SW Solid {
+  translation -55 0.04 -55
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.72 0.68 0.6
+        }
+      }
+      geometry Box {
+        size 100 0.06 100
+      }
+    }
+  ]
+  name "sidewalk_sw"
+}
+# Semáforo A1 (Esquina Noroeste - controla NS, bajando hacia el Sur)
+DEF TL_A_1_POLE Solid {
+  translation -4.5 0 5.2
+  children [
+    Pose { translation 0 2.5 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.9 0.75 0.1 } } geometry Cylinder { height 5.0 radius 0.08 } } ] }
+    Pose { translation 1.5 4.8 0 rotation 0 1 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.9 0.75 0.1 } } geometry Cylinder { height 3.0 radius 0.06 } } ] }
+    Pose { translation 2.7 4.35 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.1 0.1 0.1 specularColor 0.2 0.2 0.2 } } geometry Box { size 0.3 1.4 0.3 } } ] }
+  ]
+  name "tl_a_1_pole"
+}
+DEF TL_A_1_RED Solid { translation -1.8 4.8 5.2 children [ Shape { appearance Appearance { material Material { diffuseColor 0.3 0 0 emissiveColor 1 0 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_a_1_red" }
+DEF TL_A_1_YELLOW Solid { translation -1.8 4.35 5.2 children [ Shape { appearance Appearance { material Material { diffuseColor 0.3 0.3 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_a_1_yellow" }
+DEF TL_A_1_GREEN Solid { translation -1.8 3.9 5.2 children [ Shape { appearance Appearance { material Material { diffuseColor 0 0.3 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_a_1_green" }
+
+# Semáforo A2 (Esquina Sureste - controla SN, subiendo hacia el Norte)
+DEF TL_A_2_POLE Solid {
+  translation 4.5 0 -5.2
+  children [
+    Pose { translation 0 2.5 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.9 0.75 0.1 } } geometry Cylinder { height 5.0 radius 0.08 } } ] }
+    Pose { translation -1.5 4.8 0 rotation 0 1 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.9 0.75 0.1 } } geometry Cylinder { height 3.0 radius 0.06 } } ] }
+    Pose { translation -2.7 4.35 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.1 0.1 0.1 specularColor 0.2 0.2 0.2 } } geometry Box { size 0.3 1.4 0.3 } } ] }
+  ]
+  name "tl_a_2_pole"
+}
+DEF TL_A_2_RED Solid { translation 1.8 4.8 -5.2 children [ Shape { appearance Appearance { material Material { diffuseColor 0.3 0 0 emissiveColor 1 0 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_a_2_red" }
+DEF TL_A_2_YELLOW Solid { translation 1.8 4.35 -5.2 children [ Shape { appearance Appearance { material Material { diffuseColor 0.3 0.3 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_a_2_yellow" }
+DEF TL_A_2_GREEN Solid { translation 1.8 3.9 -5.2 children [ Shape { appearance Appearance { material Material { diffuseColor 0 0.3 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_a_2_green" }
+
+# Semáforo B1 (Esquina Suroeste - controla WE, yendo hacia el Este)
+DEF TL_B_1_POLE Solid {
+  translation -5.2 0 -4.5
+  children [
+    Pose { translation 0 2.5 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.9 0.75 0.1 } } geometry Cylinder { height 5.0 radius 0.08 } } ] }
+    Pose { translation 0 4.8 1.5 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.9 0.75 0.1 } } geometry Cylinder { height 3.0 radius 0.06 } } ] }
+    Pose { translation 0 4.35 2.7 children [ Shape { appearance Appearance { material Material { diffuseColor 0.1 0.1 0.1 specularColor 0.2 0.2 0.2 } } geometry Box { size 0.3 1.4 0.3 } } ] }
+  ]
+  name "tl_b_1_pole"
+}
+DEF TL_B_1_RED Solid { translation -5.2 4.8 -1.8 children [ Shape { appearance Appearance { material Material { diffuseColor 0.3 0 0 emissiveColor 1 0 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_b_1_red" }
+DEF TL_B_1_YELLOW Solid { translation -5.2 4.35 -1.8 children [ Shape { appearance Appearance { material Material { diffuseColor 0.3 0.3 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_b_1_yellow" }
+DEF TL_B_1_GREEN Solid { translation -5.2 3.9 -1.8 children [ Shape { appearance Appearance { material Material { diffuseColor 0 0.3 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_b_1_green" }
+
+# Semáforo B2 (Esquina Noreste - controla EW, yendo hacia el Oeste)
+DEF TL_B_2_POLE Solid {
+  translation 5.2 0 4.5
+  children [
+    Pose { translation 0 2.5 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.9 0.75 0.1 } } geometry Cylinder { height 5.0 radius 0.08 } } ] }
+    Pose { translation 0 4.8 -1.5 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.9 0.75 0.1 } } geometry Cylinder { height 3.0 radius 0.06 } } ] }
+    Pose { translation 0 4.35 -2.7 children [ Shape { appearance Appearance { material Material { diffuseColor 0.1 0.1 0.1 specularColor 0.2 0.2 0.2 } } geometry Box { size 0.3 1.4 0.3 } } ] }
+  ]
+  name "tl_b_2_pole"
+}
+DEF TL_B_2_RED Solid { translation 5.2 4.8 1.8 children [ Shape { appearance Appearance { material Material { diffuseColor 0.3 0 0 emissiveColor 1 0 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_b_2_red" }
+DEF TL_B_2_YELLOW Solid { translation 5.2 4.35 1.8 children [ Shape { appearance Appearance { material Material { diffuseColor 0.3 0.3 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_b_2_yellow" }
+DEF TL_B_2_GREEN Solid { translation 5.2 3.9 1.8 children [ Shape { appearance Appearance { material Material { diffuseColor 0 0.3 0 } } geometry Sphere { radius 0.14 subdivision 3 } } ] name "tl_b_2_green" }
+
+DEF CAR_0 Pose { translation 0 -20 0 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.8 0.1 0.1 } ] } ] }
+DEF CAR_1 Pose { translation 0 -20 10 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.1 0.1 0.8 } ] } ] }
+DEF CAR_2 Pose { translation 0 -20 20 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.8 0.8 0.8 } ] } ] }
+DEF CAR_3 Pose { translation 0 -20 30 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.1 0.1 0.1 } ] } ] }
+DEF CAR_4 Pose { translation 0 -20 40 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.2 0.8 0.2 } ] } ] }
+DEF CAR_5 Pose { translation 0 -20 50 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.8 0.5 0.1 } ] } ] }
+DEF CAR_6 Pose { translation 0 -20 60 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.3 0.3 0.3 } ] } ] }
+DEF CAR_7 Pose { translation 0 -20 70 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.9 0.9 0.9 } ] } ] }
+DEF CAR_8 Pose { translation 0 -20 80 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.1 0.5 0.8 } ] } ] }
+DEF CAR_9 Pose { translation 0 -20 90 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.8 0.8 0.1 } ] } ] }
+DEF CAR_10 Pose { translation 0 -20 100 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.5 0.5 0.5 } ] } ] }
+DEF CAR_11 Pose { translation 0 -20 110 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.7 0.2 0.2 } ] } ] }
+DEF CAR_12 Pose { translation 0 -20 120 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.2 0.2 0.6 } ] } ] }
+DEF CAR_13 Pose { translation 0 -20 130 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.9 0.9 0.9 } ] } ] }
+DEF CAR_14 Pose { translation 0 -20 140 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.6 0.3 0.1 } ] } ] }
+DEF CAR_15 Pose { translation 0 -20 150 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.4 0.4 0.4 } ] } ] }
+DEF CAR_16 Pose { translation 0 -20 160 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.9 0.1 0.1 } ] } ] }
+DEF CAR_17 Pose { translation 0 -20 170 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.1 0.9 0.1 } ] } ] }
+DEF CAR_18 Pose { translation 0 -20 180 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.1 0.1 0.9 } ] } ] }
+DEF CAR_19 Pose { translation 0 -20 190 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.7 0.7 0.7 } ] } ] }
+DEF CAR_20 Pose { translation 0 -20 200 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.2 0.6 0.8 } ] } ] }
+DEF CAR_21 Pose { translation 0 -20 210 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.8 0.2 0.6 } ] } ] }
+DEF CAR_22 Pose { translation 0 -20 220 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.6 0.8 0.2 } ] } ] }
+DEF CAR_23 Pose { translation 0 -20 230 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.3 0.7 0.3 } ] } ] }
+DEF CAR_24 Pose { translation 0 -20 240 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.7 0.3 0.3 } ] } ] }
+DEF CAR_25 Pose { translation 0 -20 250 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.5 0.5 0.5 } ] } ] }
+DEF CAR_26 Pose { translation 0 -20 260 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.9 0.9 0.1 } ] } ] }
+DEF CAR_27 Pose { translation 0 -20 270 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.1 0.9 0.9 } ] } ] }
+DEF CAR_28 Pose { translation 0 -20 280 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.9 0.1 0.9 } ] } ] }
+DEF CAR_29 Pose { translation 0 -20 290 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.4 0.2 0.8 } ] } ] }
+DEF CAR_30 Pose { translation 0 -20 300 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.8 0.6 0.2 } ] } ] }
+DEF CAR_31 Pose { translation 0 -20 310 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.2 0.8 0.6 } ] } ] }
+DEF CAR_32 Pose { translation 0 -20 320 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.6 0.2 0.8 } ] } ] }
+DEF CAR_33 Pose { translation 0 -20 330 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.7 0.8 0.3 } ] } ] }
+DEF CAR_34 Pose { translation 0 -20 340 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.3 0.7 0.8 } ] } ] }
+DEF CAR_35 Pose { translation 0 -20 350 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.8 0.3 0.7 } ] } ] }
+DEF CAR_36 Pose { translation 0 -20 360 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.5 0.8 0.5 } ] } ] }
+DEF CAR_37 Pose { translation 0 -20 370 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.8 0.5 0.5 } ] } ] }
+DEF CAR_38 Pose { translation 0 -20 380 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.5 0.5 0.8 } ] } ] }
+DEF CAR_39 Pose { translation 0 -20 390 children [ Pose { rotation 1 0 0 -1.5708 children [ BmwX5Simple { color 0.2 0.3 0.4 } ] } ] }
+DEF CROSSWALK_N Solid {
+  translation 0 0.03 5.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 1 1
+        }
+      }
+      geometry Box {
+        size 8 0.01 0.5
+      }
+    }
+  ]
+  name "crosswalk_n"
+}
+DEF CROSSWALK_S Solid {
+  translation 0 0.03 -5.5
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 1 1
+        }
+      }
+      geometry Box {
+        size 8 0.01 0.5
+      }
+    }
+  ]
+  name "crosswalk_s"
+}
+DEF CROSSWALK_E Solid {
+  translation 5.5 0.03 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 1 1
+        }
+      }
+      geometry Box {
+        size 0.5 0.01 8
+      }
+    }
+  ]
+  name "crosswalk_e"
+}
+DEF CROSSWALK_W Solid {
+  translation -5.5 0.03 0
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 1 1
+        }
+      }
+      geometry Box {
+        size 0.5 0.01 8
+      }
+    }
+  ]
+  name "crosswalk_w"
+}
+DEF BTN_A Solid {
+  translation 4.5 0.7 5.35
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 1 0.2 0.2
+          emissiveColor 0.3 0 0
+        }
+      }
+      geometry Box {
+        size 0.08 0.12 0.08
+      }
+    }
+  ]
+  name "btn_a"
+}
+DEF PED_0 Pose { translation 4.8 0.05 5.5 children [ Pose { rotation 1 0 0 -1.5708 children [ Pedestrian { shirtColor 0.25 0.55 0.82 } ] } ] }
+DEF PED_1 Pose { translation 5.5 0.05 4.8 children [ Pose { rotation 1 0 0 -1.5708 children [ Pedestrian { shirtColor 0.8 0.2 0.2 } ] } ] }
+DEF PED_2 Pose { translation -4.8 0.05 -5.5 children [ Pose { rotation 1 0 0 -1.5708 children [ Pedestrian { shirtColor 0.9 0.8 0.2 } ] } ] }
+DEF PED_3 Pose { translation -5.5 0.05 -4.8 children [ Pose { rotation 1 0 0 -1.5708 children [ Pedestrian { shirtColor 0.2 0.7 0.3 } ] } ] }
+DEF SUPERVISOR Robot {
+  name "supervisor"
+  controller "traffic_supervisor"
+  supervisor TRUE
+}
+DEF STREETLAMP_1 Solid {
+  translation 6 0 20
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_1"
+}
+DEF STREETLAMP_2 Solid {
+  translation 6 0 -20
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_2"
+}
+DEF STREETLAMP_3 Solid {
+  translation -6 0 20
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_3"
+}
+DEF STREETLAMP_4 Solid {
+  translation -6 0 -20
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_4"
+}
+DEF STREETLAMP_5 Solid {
+  translation 6 0 35
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_5"
+}
+DEF STREETLAMP_6 Solid {
+  translation -6 0 35
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_6"
+}
+DEF STREETLAMP_7 Solid {
+  translation 6 0 -35
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_7"
+}
+DEF STREETLAMP_8 Solid {
+  translation -6 0 -35
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_8"
+}
+DEF STREETLAMP_9 Solid {
+  translation 6 0 50
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_9"
+}
+DEF STREETLAMP_10 Solid {
+  translation -6 0 50
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_10"
+}
+DEF STREETLAMP_11 Solid {
+  translation 6 0 -50
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_11"
+}
+DEF STREETLAMP_12 Solid {
+  translation -6 0 -50
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_12"
+}
+DEF STREETLAMP_13 Solid {
+  translation 6 0 65
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_13"
+}
+DEF STREETLAMP_14 Solid {
+  translation -6 0 65
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_14"
+}
+DEF STREETLAMP_15 Solid {
+  translation 6 0 -65
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_15"
+}
+DEF STREETLAMP_16 Solid {
+  translation -6 0 -65
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_16"
+}
+DEF STREETLAMP_17 Solid {
+  translation 6 0 80
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_17"
+}
+DEF STREETLAMP_18 Solid {
+  translation -6 0 80
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_18"
+}
+DEF STREETLAMP_19 Solid {
+  translation 6 0 -80
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_19"
+}
+DEF STREETLAMP_20 Solid {
+  translation -6 0 -80
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_20"
+}
+DEF STREETLAMP_21 Solid {
+  translation 50 0 6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction -0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_21"
+}
+DEF STREETLAMP_22 Solid {
+  translation 50 0 -6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction -0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_22"
+}
+DEF STREETLAMP_23 Solid {
+  translation -50 0 6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_23"
+}
+DEF STREETLAMP_24 Solid {
+  translation -50 0 -6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_24"
+}
+DEF STREETLAMP_25 Solid {
+  translation 65 0 6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction -0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_25"
+}
+DEF STREETLAMP_26 Solid {
+  translation 65 0 -6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction -0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_26"
+}
+DEF STREETLAMP_27 Solid {
+  translation -65 0 6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_27"
+}
+DEF STREETLAMP_28 Solid {
+  translation -65 0 -6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_28"
+}
+DEF STREETLAMP_29 Solid {
+  translation 80 0 6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction -0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_29"
+}
+DEF STREETLAMP_30 Solid {
+  translation 80 0 -6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction -0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_30"
+}
+DEF STREETLAMP_31 Solid {
+  translation -80 0 6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_31"
+}
+DEF STREETLAMP_32 Solid {
+  translation -80 0 -6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_32"
+}
+DEF STREETLAMP_33 Solid {
+  translation 6 0 95
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_33"
+}
+DEF STREETLAMP_34 Solid {
+  translation -6 0 95
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 -0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_34"
+}
+DEF STREETLAMP_35 Solid {
+  translation 6 0 -95
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_35"
+}
+DEF STREETLAMP_36 Solid {
+  translation -6 0 -95
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0 -1 0.3 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_36"
+}
+DEF STREETLAMP_37 Solid {
+  translation 95 0 6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction -0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_37"
+}
+DEF STREETLAMP_38 Solid {
+  translation 95 0 -6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction -0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_38"
+}
+DEF STREETLAMP_39 Solid {
+  translation -95 0 6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_39"
+}
+DEF STREETLAMP_40 Solid {
+  translation -95 0 -6
+  children [
+    Pose { translation 0 4 0 children [ SpotLight { attenuation 0 0 1 beamWidth 0.7 color 1 0.9 0.6 cutOffAngle 0.8 direction 0.3 -1 0 intensity 15 castShadows TRUE } ] }
+    Pose { translation 0 2 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.2 0.2 0.2 } } geometry Cylinder { height 4 radius 0.1 } } ] }
+  ]
+  name "streetlamp_40"
+}
+DEF TREE_1 Solid {
+  translation 4.5 0 12
+  children [
+    Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] }
+    Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] }
+  ]
+  name "tree_1"
+}
+DEF TREE_2 Solid {
+  translation -4.5 0 12
+  children [
+    Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] }
+    Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] }
+  ]
+  name "tree_2"
+}
+DEF TREE_3 Solid {
+  translation 4.5 0 -12
+  children [
+    Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] }
+    Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] }
+  ]
+  name "tree_3"
+}
+DEF TREE_4 Solid {
+  translation -4.5 0 -12
+  children [
+    Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] }
+    Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] }
+  ]
+  name "tree_4"
+}
+DEF TREE_5 Solid {
+  translation 12 0 4.5
+  children [
+    Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] }
+    Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] }
+  ]
+  name "tree_5"
+}
+DEF TREE_6 Solid {
+  translation -12 0 -4.5
+  children [
+    Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] }
+    Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] }
+  ]
+  name "tree_6"
+}
+DEF TREE_7 Solid { translation 4.5 0 25 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_7" }
+DEF TREE_8 Solid { translation -4.5 0 25 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_8" }
+DEF TREE_9 Solid { translation 4.5 0 -25 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_9" }
+DEF TREE_10 Solid { translation -4.5 0 -25 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_10" }
+DEF TREE_11 Solid { translation 4.5 0 40 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_11" }
+DEF TREE_12 Solid { translation -4.5 0 40 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_12" }
+DEF TREE_13 Solid { translation 4.5 0 -40 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_13" }
+DEF TREE_14 Solid { translation -4.5 0 -40 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_14" }
+DEF TREE_15 Solid { translation 4.5 0 55 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_15" }
+DEF TREE_16 Solid { translation -4.5 0 55 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_16" }
+DEF TREE_17 Solid { translation 4.5 0 -55 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_17" }
+DEF TREE_18 Solid { translation -4.5 0 -55 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_18" }
+DEF TREE_19 Solid { translation 4.5 0 70 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_19" }
+DEF TREE_20 Solid { translation -4.5 0 70 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_20" }
+DEF TREE_21 Solid { translation 4.5 0 -70 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_21" }
+DEF TREE_22 Solid { translation -4.5 0 -70 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_22" }
+DEF TREE_23 Solid { translation 4.5 0 85 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_23" }
+DEF TREE_24 Solid { translation -4.5 0 85 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_24" }
+DEF TREE_25 Solid { translation 4.5 0 -85 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_25" }
+DEF TREE_26 Solid { translation -4.5 0 -85 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_26" }
+DEF TREE_27 Solid { translation 25 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_27" }
+DEF TREE_28 Solid { translation 25 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_28" }
+DEF TREE_29 Solid { translation -25 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_29" }
+DEF TREE_30 Solid { translation -25 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_30" }
+DEF TREE_31 Solid { translation 40 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_31" }
+DEF TREE_32 Solid { translation 40 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_32" }
+DEF TREE_33 Solid { translation -40 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_33" }
+DEF TREE_34 Solid { translation -40 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_34" }
+DEF TREE_35 Solid { translation 55 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_35" }
+DEF TREE_36 Solid { translation 55 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_36" }
+DEF TREE_37 Solid { translation -55 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_37" }
+DEF TREE_38 Solid { translation -55 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_38" }
+DEF TREE_39 Solid { translation 70 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_39" }
+DEF TREE_40 Solid { translation 70 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_40" }
+DEF TREE_41 Solid { translation -70 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_41" }
+DEF TREE_42 Solid { translation -70 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_42" }
+DEF TREE_43 Solid { translation 85 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_43" }
+DEF TREE_44 Solid { translation 85 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_44" }
+DEF TREE_45 Solid { translation -85 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_45" }
+DEF TREE_46 Solid { translation -85 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_46" }
+DEF TREE_47 Solid { translation 4.5 0 15 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_47" }
+DEF TREE_48 Solid { translation -4.5 0 15 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_48" }
+DEF TREE_49 Solid { translation 4.5 0 -15 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_49" }
+DEF TREE_50 Solid { translation -4.5 0 -15 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_50" }
+DEF TREE_51 Solid { translation 4.5 0 30 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_51" }
+DEF TREE_52 Solid { translation -4.5 0 30 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_52" }
+DEF TREE_53 Solid { translation 4.5 0 -30 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_53" }
+DEF TREE_54 Solid { translation -4.5 0 -30 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_54" }
+DEF TREE_55 Solid { translation 4.5 0 45 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_55" }
+DEF TREE_56 Solid { translation -4.5 0 45 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_56" }
+DEF TREE_57 Solid { translation 4.5 0 -45 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_57" }
+DEF TREE_58 Solid { translation -4.5 0 -45 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_58" }
+DEF TREE_59 Solid { translation 4.5 0 60 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_59" }
+DEF TREE_60 Solid { translation -4.5 0 60 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_60" }
+DEF TREE_61 Solid { translation 4.5 0 -60 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_61" }
+DEF TREE_62 Solid { translation -4.5 0 -60 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_62" }
+DEF TREE_63 Solid { translation 4.5 0 75 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_63" }
+DEF TREE_64 Solid { translation -4.5 0 75 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_64" }
+DEF TREE_65 Solid { translation 4.5 0 -75 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_65" }
+DEF TREE_66 Solid { translation -4.5 0 -75 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_66" }
+DEF TREE_67 Solid { translation 4.5 0 90 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_67" }
+DEF TREE_68 Solid { translation -4.5 0 90 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_68" }
+DEF TREE_69 Solid { translation 4.5 0 -90 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_69" }
+DEF TREE_70 Solid { translation -4.5 0 -90 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_70" }
+DEF TREE_71 Solid { translation 15 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_71" }
+DEF TREE_72 Solid { translation 15 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_72" }
+DEF TREE_73 Solid { translation -15 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_73" }
+DEF TREE_74 Solid { translation -15 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_74" }
+DEF TREE_75 Solid { translation 30 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_75" }
+DEF TREE_76 Solid { translation 30 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_76" }
+DEF TREE_77 Solid { translation -30 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_77" }
+DEF TREE_78 Solid { translation -30 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_78" }
+DEF TREE_79 Solid { translation 45 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_79" }
+DEF TREE_80 Solid { translation 45 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_80" }
+DEF TREE_81 Solid { translation -45 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_81" }
+DEF TREE_82 Solid { translation -45 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_82" }
+DEF TREE_83 Solid { translation 60 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_83" }
+DEF TREE_84 Solid { translation 60 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_84" }
+DEF TREE_85 Solid { translation -60 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_85" }
+DEF TREE_86 Solid { translation -60 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_86" }
+DEF TREE_87 Solid { translation 75 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_87" }
+DEF TREE_88 Solid { translation 75 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_88" }
+DEF TREE_89 Solid { translation -75 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_89" }
+DEF TREE_90 Solid { translation -75 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_90" }
+DEF TREE_91 Solid { translation 90 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_91" }
+DEF TREE_92 Solid { translation 90 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_92" }
+DEF TREE_93 Solid { translation -90 0 4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_93" }
+DEF TREE_94 Solid { translation -90 0 -4.5 children [ Pose { translation 0 0.9 0 rotation 1 0 0 1.5708 children [ Shape { appearance Appearance { material Material { diffuseColor 0.35 0.2 0.05 } } geometry Cylinder { height 1.8 radius 0.12 } } ] } Pose { translation 0 2.0 0 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.45 0.08 } } geometry Sphere { radius 0.7 } } ] } ] name "tree_94" }
+DEF LANE_LINE_1 Solid {
+  translation 0 0.03 7 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ]
+  name "lane_line_1"
+}
+DEF LANE_LINE_2 Solid {
+  translation 0 0.03 10 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ]
+  name "lane_line_2"
+}
+DEF LANE_LINE_3 Solid {
+  translation 0 0.03 13 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ]
+  name "lane_line_3"
+}
+DEF LANE_LINE_4 Solid {
+  translation 0 0.03 -7 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ]
+  name "lane_line_4"
+}
+DEF LANE_LINE_5 Solid {
+  translation 0 0.03 -10 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ]
+  name "lane_line_5"
+}
+DEF LANE_LINE_6 Solid {
+  translation 0 0.03 -13 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ]
+  name "lane_line_6"
+}
+DEF LANE_LINE_7 Solid {
+  translation 7 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ]
+  name "lane_line_7"
+}
+DEF LANE_LINE_8 Solid {
+  translation 10 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ]
+  name "lane_line_8"
+}
+DEF LANE_LINE_9 Solid {
+  translation 13 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ]
+  name "lane_line_9"
+}
+DEF LANE_LINE_10 Solid {
+  translation -7 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ]
+  name "lane_line_10"
+}
+DEF LANE_LINE_11 Solid {
+  translation -10 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ]
+  name "lane_line_11"
+}
+DEF LANE_LINE_12 Solid {
+  translation -13 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ]
+  name "lane_line_12"
+}
+DEF LANE_LINE_ZP_16 Solid { translation 0 0.03 16 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_16" }
+DEF LANE_LINE_ZN_16 Solid { translation 0 0.03 -16 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_16" }
+DEF LANE_LINE_ZP_19 Solid { translation 0 0.03 19 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_19" }
+DEF LANE_LINE_ZN_19 Solid { translation 0 0.03 -19 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_19" }
+DEF LANE_LINE_ZP_22 Solid { translation 0 0.03 22 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_22" }
+DEF LANE_LINE_ZN_22 Solid { translation 0 0.03 -22 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_22" }
+DEF LANE_LINE_ZP_25 Solid { translation 0 0.03 25 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_25" }
+DEF LANE_LINE_ZN_25 Solid { translation 0 0.03 -25 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_25" }
+DEF LANE_LINE_ZP_28 Solid { translation 0 0.03 28 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_28" }
+DEF LANE_LINE_ZN_28 Solid { translation 0 0.03 -28 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_28" }
+DEF LANE_LINE_ZP_31 Solid { translation 0 0.03 31 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_31" }
+DEF LANE_LINE_ZN_31 Solid { translation 0 0.03 -31 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_31" }
+DEF LANE_LINE_ZP_34 Solid { translation 0 0.03 34 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_34" }
+DEF LANE_LINE_ZN_34 Solid { translation 0 0.03 -34 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_34" }
+DEF LANE_LINE_ZP_37 Solid { translation 0 0.03 37 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_37" }
+DEF LANE_LINE_ZN_37 Solid { translation 0 0.03 -37 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_37" }
+DEF LANE_LINE_ZP_40 Solid { translation 0 0.03 40 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_40" }
+DEF LANE_LINE_ZN_40 Solid { translation 0 0.03 -40 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_40" }
+DEF LANE_LINE_ZP_43 Solid { translation 0 0.03 43 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_43" }
+DEF LANE_LINE_ZN_43 Solid { translation 0 0.03 -43 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_43" }
+DEF LANE_LINE_ZP_46 Solid { translation 0 0.03 46 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_46" }
+DEF LANE_LINE_ZN_46 Solid { translation 0 0.03 -46 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_46" }
+DEF LANE_LINE_ZP_49 Solid { translation 0 0.03 49 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_49" }
+DEF LANE_LINE_ZN_49 Solid { translation 0 0.03 -49 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_49" }
+DEF LANE_LINE_ZP_52 Solid { translation 0 0.03 52 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_52" }
+DEF LANE_LINE_ZN_52 Solid { translation 0 0.03 -52 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_52" }
+DEF LANE_LINE_ZP_55 Solid { translation 0 0.03 55 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_55" }
+DEF LANE_LINE_ZN_55 Solid { translation 0 0.03 -55 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_55" }
+DEF LANE_LINE_ZP_58 Solid { translation 0 0.03 58 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_58" }
+DEF LANE_LINE_ZN_58 Solid { translation 0 0.03 -58 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_58" }
+DEF LANE_LINE_ZP_61 Solid { translation 0 0.03 61 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_61" }
+DEF LANE_LINE_ZN_61 Solid { translation 0 0.03 -61 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_61" }
+DEF LANE_LINE_ZP_64 Solid { translation 0 0.03 64 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_64" }
+DEF LANE_LINE_ZN_64 Solid { translation 0 0.03 -64 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_64" }
+DEF LANE_LINE_ZP_67 Solid { translation 0 0.03 67 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_67" }
+DEF LANE_LINE_ZN_67 Solid { translation 0 0.03 -67 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_67" }
+DEF LANE_LINE_ZP_70 Solid { translation 0 0.03 70 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_70" }
+DEF LANE_LINE_ZN_70 Solid { translation 0 0.03 -70 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_70" }
+DEF LANE_LINE_ZP_73 Solid { translation 0 0.03 73 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_73" }
+DEF LANE_LINE_ZN_73 Solid { translation 0 0.03 -73 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_73" }
+DEF LANE_LINE_ZP_76 Solid { translation 0 0.03 76 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_76" }
+DEF LANE_LINE_ZN_76 Solid { translation 0 0.03 -76 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_76" }
+DEF LANE_LINE_ZP_79 Solid { translation 0 0.03 79 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_79" }
+DEF LANE_LINE_ZN_79 Solid { translation 0 0.03 -79 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_79" }
+DEF LANE_LINE_ZP_82 Solid { translation 0 0.03 82 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_82" }
+DEF LANE_LINE_ZN_82 Solid { translation 0 0.03 -82 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_82" }
+DEF LANE_LINE_ZP_85 Solid { translation 0 0.03 85 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_85" }
+DEF LANE_LINE_ZN_85 Solid { translation 0 0.03 -85 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_85" }
+DEF LANE_LINE_ZP_88 Solid { translation 0 0.03 88 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_88" }
+DEF LANE_LINE_ZN_88 Solid { translation 0 0.03 -88 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_88" }
+DEF LANE_LINE_ZP_91 Solid { translation 0 0.03 91 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_91" }
+DEF LANE_LINE_ZN_91 Solid { translation 0 0.03 -91 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_91" }
+DEF LANE_LINE_XP_16 Solid { translation 16 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_16" }
+DEF LANE_LINE_XN_16 Solid { translation -16 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_16" }
+DEF LANE_LINE_XP_19 Solid { translation 19 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_19" }
+DEF LANE_LINE_XN_19 Solid { translation -19 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_19" }
+DEF LANE_LINE_XP_22 Solid { translation 22 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_22" }
+DEF LANE_LINE_XN_22 Solid { translation -22 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_22" }
+DEF LANE_LINE_XP_25 Solid { translation 25 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_25" }
+DEF LANE_LINE_XN_25 Solid { translation -25 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_25" }
+DEF LANE_LINE_XP_28 Solid { translation 28 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_28" }
+DEF LANE_LINE_XN_28 Solid { translation -28 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_28" }
+DEF LANE_LINE_XP_31 Solid { translation 31 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_31" }
+DEF LANE_LINE_XN_31 Solid { translation -31 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_31" }
+DEF LANE_LINE_XP_34 Solid { translation 34 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_34" }
+DEF LANE_LINE_XN_34 Solid { translation -34 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_34" }
+DEF LANE_LINE_XP_37 Solid { translation 37 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_37" }
+DEF LANE_LINE_XN_37 Solid { translation -37 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_37" }
+DEF LANE_LINE_XP_40 Solid { translation 40 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_40" }
+DEF LANE_LINE_XN_40 Solid { translation -40 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_40" }
+DEF LANE_LINE_XP_43 Solid { translation 43 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_43" }
+DEF LANE_LINE_XN_43 Solid { translation -43 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_43" }
+DEF LANE_LINE_XP_46 Solid { translation 46 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_46" }
+DEF LANE_LINE_XN_46 Solid { translation -46 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_46" }
+DEF LANE_LINE_XP_49 Solid { translation 49 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_49" }
+DEF LANE_LINE_XN_49 Solid { translation -49 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_49" }
+DEF LANE_LINE_XP_52 Solid { translation 52 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_52" }
+DEF LANE_LINE_XN_52 Solid { translation -52 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_52" }
+DEF LANE_LINE_XP_55 Solid { translation 55 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_55" }
+DEF LANE_LINE_XN_55 Solid { translation -55 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_55" }
+DEF LANE_LINE_XP_58 Solid { translation 58 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_58" }
+DEF LANE_LINE_XN_58 Solid { translation -58 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_58" }
+DEF LANE_LINE_XP_61 Solid { translation 61 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_61" }
+DEF LANE_LINE_XN_61 Solid { translation -61 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_61" }
+DEF LANE_LINE_XP_64 Solid { translation 64 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_64" }
+DEF LANE_LINE_XN_64 Solid { translation -64 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_64" }
+DEF LANE_LINE_XP_67 Solid { translation 67 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_67" }
+DEF LANE_LINE_XN_67 Solid { translation -67 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_67" }
+DEF LANE_LINE_XP_70 Solid { translation 70 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_70" }
+DEF LANE_LINE_XN_70 Solid { translation -70 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_70" }
+DEF LANE_LINE_XP_73 Solid { translation 73 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_73" }
+DEF LANE_LINE_XN_73 Solid { translation -73 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_73" }
+DEF LANE_LINE_XP_76 Solid { translation 76 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_76" }
+DEF LANE_LINE_XN_76 Solid { translation -76 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_76" }
+DEF LANE_LINE_XP_79 Solid { translation 79 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_79" }
+DEF LANE_LINE_XN_79 Solid { translation -79 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_79" }
+DEF LANE_LINE_XP_82 Solid { translation 82 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_82" }
+DEF LANE_LINE_XN_82 Solid { translation -82 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_82" }
+DEF LANE_LINE_XP_85 Solid { translation 85 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_85" }
+DEF LANE_LINE_XN_85 Solid { translation -85 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_85" }
+DEF LANE_LINE_XP_88 Solid { translation 88 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_88" }
+DEF LANE_LINE_XN_88 Solid { translation -88 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_88" }
+DEF LANE_LINE_XP_91 Solid { translation 91 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_91" }
+DEF LANE_LINE_XN_91 Solid { translation -91 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_91" }
+DEF LANE_LINE_ZP_94 Solid { translation 0 0.03 94 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zp_94" }
+DEF LANE_LINE_ZN_94 Solid { translation 0 0.03 -94 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 0.08 0.01 1.5 } } ] name "lane_line_zn_94" }
+DEF LANE_LINE_XP_94 Solid { translation 94 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xp_94" }
+DEF LANE_LINE_XN_94 Solid { translation -94 0.03 0 children [ Shape { appearance Appearance { material Material { diffuseColor 1 1 1 } } geometry Box { size 1.5 0.01 0.08 } } ] name "lane_line_xn_94" }
+DEF MOTO_0 Pose {
+  translation 0 -20 0
+  children [
+    Pose {
+      rotation 1 0 0 -1.5708
+      children [
+        MotorbikeSimple { primaryColor 0.8 0.1 0.1 secondaryColor 0.2 0.2 0.2 }
+      ]
+    }
+  ]
+}
+DEF MOTO_1 Pose {
+  translation 0 -20 0
+  children [
+    Pose {
+      rotation 1 0 0 -1.5708
+      children [
+        MotorbikeSimple { primaryColor 0.1 0.1 0.8 secondaryColor 0.4 0.4 0.4 }
+      ]
+    }
+  ]
+}
+DEF MOTO_2 Pose {
+  translation 0 -20 0
+  children [
+    Pose {
+      rotation 1 0 0 -1.5708
+      children [
+        MotorbikeSimple { primaryColor 0.1 0.8 0.1 secondaryColor 0.3 0.3 0.3 }
+      ]
+    }
+  ]
+}
+DEF MOTO_3 Pose {
+  translation 0 -20 0
+  children [
+    Pose {
+      rotation 1 0 0 -1.5708
+      children [
+        MotorbikeSimple { primaryColor 0.8 0.5 0.1 secondaryColor 0.5 0.5 0.5 }
+      ]
+    }
+  ]
+}
+DEF MOTO_4 Pose {
+  translation 0 -20 0
+  children [
+    Pose {
+      rotation 1 0 0 -1.5708
+      children [
+        MotorbikeSimple { primaryColor 0.3 0.3 0.3 secondaryColor 0.6 0.6 0.6 }
+      ]
+    }
+  ]
+}
+DEF TRUCK_0 Pose {
+  translation 0 -20 0
+  children [
+    Pose {
+      rotation 1 0 0 -1.5708
+      children [
+        TruckSimple { color 0.7 0.7 0.7 }
+      ]
+    }
+  ]
+}
+DEF TRUCK_1 Pose {
+  translation 0 -20 0
+  children [
+    Pose {
+      rotation 1 0 0 -1.5708
+      children [
+        TruckSimple { color 0.2 0.4 0.6 }
+      ]
+    }
+  ]
+}
+DEF BUS_0 Pose {
+  translation 0 -20 0
+  children [
+    Pose {
+      rotation 1 0 0 -1.5708
+      children [
+        BusSimple { color 0.03 0.6 0.42 }
+      ]
+    }
+  ]
+}
+DEF BUS_1 Pose {
+  translation 0 -20 0
+  children [
+    Pose {
+      rotation 1 0 0 -1.5708
+      children [
+        BusSimple { color 0.6 0.1 0.1 }
+      ]
+    }
+  ]
+}
+DEF BUILDING_1 SimpleBuilding { translation 18 0 18 rotation 1 0 0 -1.5708 floorNumber 5 corners [6 6, 6 -6, -6 -6, -6 6] wallType "windowed building" }
+DEF BUILDING_2 SimpleBuilding { translation -18 0 18 rotation 1 0 0 -1.5708 floorNumber 7 corners [6 6, 6 -6, -6 -6, -6 6] wallType "brick building" }
+DEF BUILDING_3 SimpleBuilding { translation 18 0 -18 rotation 1 0 0 -1.5708 floorNumber 4 corners [6 6, 6 -6, -6 -6, -6 6] wallType "old office building" }
+DEF BUILDING_4 SimpleBuilding { translation -18 0 -18 rotation 1 0 0 -1.5708 floorNumber 6 corners [6 6, 6 -6, -6 -6, -6 6] wallType "glass highrise" }
+DEF BUILDING_5 SimpleBuilding { translation 38 0 38 rotation 1 0 0 -1.5708 floorNumber 3 corners [5 5, 5 -5, -5 -5, -5 5] wallType "windowed building" }
+DEF BUILDING_6 SimpleBuilding { translation -38 0 38 rotation 1 0 0 -1.5708 floorNumber 4 corners [6 6, 6 -6, -6 -6, -6 6] wallType "brick building" }
+DEF BUILDING_7 SimpleBuilding { translation 38 0 -38 rotation 1 0 0 -1.5708 floorNumber 5 corners [7 7, 7 -7, -7 -7, -7 7] wallType "old office building" }
+DEF BUILDING_8 SimpleBuilding { translation -38 0 -38 rotation 1 0 0 -1.5708 floorNumber 6 corners [8 8, 8 -8, -8 -8, -8 8] wallType "glass highrise" }
+DEF BUILDING_9 SimpleBuilding { translation 58 0 25 rotation 1 0 0 -1.5708 floorNumber 7 corners [5 5, 5 -5, -5 -5, -5 5] wallType "windowed building" }
+DEF BUILDING_10 SimpleBuilding { translation -58 0 -25 rotation 1 0 0 -1.5708 floorNumber 3 corners [6 6, 6 -6, -6 -6, -6 6] wallType "brick building" }
+DEF BUILDING_11 SimpleBuilding { translation 25 0 58 rotation 1 0 0 -1.5708 floorNumber 4 corners [7 7, 7 -7, -7 -7, -7 7] wallType "old office building" }
+DEF BUILDING_12 SimpleBuilding { translation -25 0 -58 rotation 1 0 0 -1.5708 floorNumber 5 corners [8 8, 8 -8, -8 -8, -8 8] wallType "glass highrise" }
+DEF BUILDING_13 SimpleBuilding { translation 75 0 50 rotation 1 0 0 -1.5708 floorNumber 6 corners [5 5, 5 -5, -5 -5, -5 5] wallType "windowed building" }
+DEF BUILDING_14 SimpleBuilding { translation -75 0 50 rotation 1 0 0 -1.5708 floorNumber 7 corners [6 6, 6 -6, -6 -6, -6 6] wallType "brick building" }
+DEF BUILDING_15 SimpleBuilding { translation 50 0 -75 rotation 1 0 0 -1.5708 floorNumber 3 corners [7 7, 7 -7, -7 -7, -7 7] wallType "old office building" }
+DEF BUILDING_16 SimpleBuilding { translation -50 0 -75 rotation 1 0 0 -1.5708 floorNumber 4 corners [8 8, 8 -8, -8 -8, -8 8] wallType "glass highrise" }
+DEF BUILDING_17 SimpleBuilding { translation 85 0 20 rotation 1 0 0 -1.5708 floorNumber 5 corners [5 5, 5 -5, -5 -5, -5 5] wallType "windowed building" }
+DEF BUILDING_18 SimpleBuilding { translation -85 0 -20 rotation 1 0 0 -1.5708 floorNumber 6 corners [6 6, 6 -6, -6 -6, -6 6] wallType "brick building" }
+DEF BUILDING_19 SimpleBuilding { translation 20 0 85 rotation 1 0 0 -1.5708 floorNumber 7 corners [7 7, 7 -7, -7 -7, -7 7] wallType "old office building" }
+DEF BUILDING_20 SimpleBuilding { translation -20 0 -85 rotation 1 0 0 -1.5708 floorNumber 3 corners [8 8, 8 -8, -8 -8, -8 8] wallType "glass highrise" }
+DEF BUILDING_21 SimpleBuilding { translation 45 0 15 rotation 1 0 0 -1.5708 floorNumber 5 corners [5 5, 5 -5, -5 -5, -5 5] wallType "glass highrise" }
+DEF BUILDING_22 SimpleBuilding { translation -45 0 15 rotation 1 0 0 -1.5708 floorNumber 6 corners [6 6, 6 -6, -6 -6, -6 6] wallType "windowed building" }
+DEF BUILDING_23 SimpleBuilding { translation 45 0 -15 rotation 1 0 0 -1.5708 floorNumber 7 corners [7 7, 7 -7, -7 -7, -7 7] wallType "brick building" }
+DEF BUILDING_24 SimpleBuilding { translation -45 0 -15 rotation 1 0 0 -1.5708 floorNumber 8 corners [8 8, 8 -8, -8 -8, -8 8] wallType "old office building" }
+DEF BUILDING_25 SimpleBuilding { translation 65 0 35 rotation 1 0 0 -1.5708 floorNumber 3 corners [4 4, 4 -4, -4 -4, -4 4] wallType "glass highrise" }
+DEF BUILDING_26 SimpleBuilding { translation -65 0 35 rotation 1 0 0 -1.5708 floorNumber 4 corners [5 5, 5 -5, -5 -5, -5 5] wallType "windowed building" }
+DEF BUILDING_27 SimpleBuilding { translation 35 0 -65 rotation 1 0 0 -1.5708 floorNumber 5 corners [6 6, 6 -6, -6 -6, -6 6] wallType "brick building" }
+DEF BUILDING_28 SimpleBuilding { translation -35 0 -65 rotation 1 0 0 -1.5708 floorNumber 6 corners [7 7, 7 -7, -7 -7, -7 7] wallType "old office building" }
+DEF BUILDING_29 SimpleBuilding { translation 90 0 10 rotation 1 0 0 -1.5708 floorNumber 7 corners [8 8, 8 -8, -8 -8, -8 8] wallType "glass highrise" }
+DEF BUILDING_30 SimpleBuilding { translation -90 0 10 rotation 1 0 0 -1.5708 floorNumber 8 corners [4 4, 4 -4, -4 -4, -4 4] wallType "windowed building" }
+DEF BUILDING_31 SimpleBuilding { translation 10 0 -90 rotation 1 0 0 -1.5708 floorNumber 3 corners [5 5, 5 -5, -5 -5, -5 5] wallType "brick building" }
+DEF BUILDING_32 SimpleBuilding { translation -10 0 -90 rotation 1 0 0 -1.5708 floorNumber 4 corners [6 6, 6 -6, -6 -6, -6 6] wallType "old office building" }
+DEF BUILDING_33 SimpleBuilding { translation 55 0 55 rotation 1 0 0 -1.5708 floorNumber 5 corners [7 7, 7 -7, -7 -7, -7 7] wallType "glass highrise" }
+DEF BUILDING_34 SimpleBuilding { translation -55 0 55 rotation 1 0 0 -1.5708 floorNumber 6 corners [8 8, 8 -8, -8 -8, -8 8] wallType "windowed building" }
+DEF BUILDING_35 SimpleBuilding { translation 55 0 -55 rotation 1 0 0 -1.5708 floorNumber 7 corners [4 4, 4 -4, -4 -4, -4 4] wallType "brick building" }
+DEF BUILDING_36 SimpleBuilding { translation -55 0 -55 rotation 1 0 0 -1.5708 floorNumber 8 corners [5 5, 5 -5, -5 -5, -5 5] wallType "old office building" }
+DEF BUILDING_37 SimpleBuilding { translation 80 0 30 rotation 1 0 0 -1.5708 floorNumber 3 corners [6 6, 6 -6, -6 -6, -6 6] wallType "glass highrise" }
+DEF BUILDING_38 SimpleBuilding { translation -80 0 30 rotation 1 0 0 -1.5708 floorNumber 4 corners [7 7, 7 -7, -7 -7, -7 7] wallType "windowed building" }
+DEF BUILDING_39 SimpleBuilding { translation 30 0 -80 rotation 1 0 0 -1.5708 floorNumber 5 corners [8 8, 8 -8, -8 -8, -8 8] wallType "brick building" }
+DEF BUILDING_40 SimpleBuilding { translation -30 0 -80 rotation 1 0 0 -1.5708 floorNumber 6 corners [4 4, 4 -4, -4 -4, -4 4] wallType "old office building" }
+DEF BUILDING_41 SimpleBuilding { translation 90 0 45 rotation 1 0 0 -1.5708 floorNumber 7 corners [5 5, 5 -5, -5 -5, -5 5] wallType "glass highrise" }
+DEF BUILDING_42 SimpleBuilding { translation -90 0 45 rotation 1 0 0 -1.5708 floorNumber 8 corners [6 6, 6 -6, -6 -6, -6 6] wallType "windowed building" }
+DEF BUILDING_43 SimpleBuilding { translation 45 0 -90 rotation 1 0 0 -1.5708 floorNumber 3 corners [7 7, 7 -7, -7 -7, -7 7] wallType "brick building" }
+DEF BUILDING_44 SimpleBuilding { translation -45 0 -90 rotation 1 0 0 -1.5708 floorNumber 4 corners [8 8, 8 -8, -8 -8, -8 8] wallType "old office building" }
